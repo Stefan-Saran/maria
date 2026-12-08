@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A5-Flyer · [VORNAME] babysittet · Oschersleben (Bode)</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/site-config.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <style>
+      @page {
+        size: A5 portrait;
+        margin: 0;
+      }
+
+      body.flyer-page {
+        margin: 0;
+        padding: 0;
+        background-color: #E7E5E0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Bildschirm-Steuerleiste (wird beim Drucken ausgeblendet) */
+      .print-toolbar {
+        width: 100%;
+        background-color: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+        padding: 0.875rem 1rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .print-toolbar-inner {
+        max-width: 960px;
+        margin-inline: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.25rem;
+      }
+
+      .print-toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .print-tip {
+        font-size: 0.8125rem;
+        color: var(--color-muted);
+      }
+
+      /* Exaktes A5-Blatt (148mm × 210mm) im Papeterie-Design */
+      .flyer-stage {
+        padding: 0 1rem 2.5rem;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .flyer-sheet {
+        width: 148mm;
+        height: 210mm;
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        padding: 6.5mm;
+        box-shadow: 0 12px 36px rgba(44, 36, 34, 0.14);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .flyer-card {
+        flex: 1;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border-strong);
+        border-radius: 3.5mm;
+        padding: 5.5mm 6.5mm 5mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 8.6mm,
+          rgba(216, 209, 196, 0.24) 8.6mm,
+          rgba(216, 209, 196, 0.24) 8.85mm
+        );
+        background-position: 0 12mm;
+      }
+
+      .flyer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3mm;
+        padding-bottom: 3mm;
+        border-bottom: 0.35mm solid var(--color-border);
+      }
+
+      .flyer-brand {
+        display: flex;
+        align-items: center;
+        gap: 2.5mm;
+      }
+
+      .flyer-seal {
+        width: 9.5mm;
+        height: 9.5mm;
+        flex-shrink: 0;
+      }
+
+      .flyer-wordmark {
+        font-family: var(--font-display);
+        font-size: 12pt;
+        font-weight: 600;
+        color: var(--color-text);
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+
+      .flyer-place {
+        font-size: 8pt;
+        font-weight: 600;
+        color: var(--color-primary);
+        text-align: right;
+        line-height: 1.2;
+      }
+
+      .flyer-hero {
+        margin-top: 3.5mm;
+      }
+
+      .flyer-headline {
+        font-family: var(--font-display);
+        font-size: 16pt;
+        line-height: 1.16;
+        color: var(--color-text);
+        margin: 0 0 2.2mm;
+        text-wrap: balance;
+      }
+
+      .flyer-intro {
+        font-size: 8.6pt;
+        line-height: 1.44;
+        color: var(--color-muted);
+        max-width: none;
+      }
+
+      /* Vertrauensband */
+      .flyer-trust-band {
+        margin-top: 3.5mm;
+        padding: 3mm 3.8mm;
+        background-color: var(--color-surface-tinted);
+        border: 0.3mm solid var(--color-border);
+        border-radius: 2.5mm;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2mm 3.5mm;
+      }
+
+      .flyer-trust-item {
+        font-size: 7.9pt;
+        line-height: 1.3;
+        color: var(--color-text);
+      }
+
+      .flyer-trust-item strong {
+        display: block;
+        color: var(--color-primary);
+        font-size: 8pt;
+        margin-bottom: 0.3mm;
+      }
+
+      /* Leistungen & Rahmenbedingungen zweispaltig */
+      .flyer-columns {
+        margin-top: 3.5mm;
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 4mm;
+      }
+
+      .flyer-section-title {
+        font-family: var(--font-display);
+        font-size: 10pt;
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 0 0 1.8mm;
+      }
+
+      .flyer-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.3mm;
+      }
+
+      .flyer-list li {
+        font-size: 8.2pt;
+        line-height: 1.34;
+        color: var(--color-text);
+        padding-left: 3.4mm;
+        position: relative;
+      }
+
+      .flyer-list li::before {
+        content: '·';
+        position: absolute;
+        left: 0.5mm;
+        top: 0;
+        color: var(--color-primary);
+        font-weight: 700;
+      }
+
+      .flyer-meta-box {
+        background-color: var(--color-bg);
+        border: 0.3mm solid var(--color-border);
+        border-radius: 2.5mm;
+        padding: 2.8mm 3.5mm;
+        display: flex;
+        flex-direction: column;
+        gap: 1.8mm;
+      }
+
+      .flyer-meta-label {
+        display: block;
+        font-size: 7.2pt;
+        font-weight: 700;
+        color: var(--color-primary);
+        letter-spacing: 0.02em;
+      }
+
+      .flyer-meta-value {
+        display: block;
+        font-size: 8pt;
+        line-height: 1.3;
+        color: var(--color-text);
+      }
+
+      .flyer-boundary {
+        margin-top: 2.6mm;
+        font-size: 7.6pt;
+        line-height: 1.36;
+        color: var(--color-muted);
+      }
+
+      /* Kontakt & QR-Code-Bereich unten */
+      .flyer-contact {
+        margin-top: 3.5mm;
+        padding-top: 3.2mm;
+        border-top: 0.35mm solid var(--color-border-strong);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4mm;
+        align-items: center;
+      }
+
+      .flyer-contact-kicker {
+        display: block;
+        font-size: 7.5pt;
+        font-weight: 700;
+        color: var(--color-primary);
+        margin-bottom: 0.6mm;
+      }
+
+      .flyer-contact-headline {
+        font-family: var(--font-display);
+        font-size: 10.8pt;
+        font-weight: 600;
+        margin: 0 0 1.4mm;
+        color: var(--color-text);
+      }
+
+      .flyer-contact-lines {
+        font-size: 8.2pt;
+        line-height: 1.42;
+        color: var(--color-text);
+      }
+
+      .flyer-contact-lines strong {
+        color: var(--color-primary);
+      }
+
+      .flyer-parent-foot {
+        margin-top: 1.4mm;
+        font-size: 7.3pt;
+        line-height: 1.32;
+        color: var(--color-muted);
+      }
+
+      /* QR-Code-Rahmen (25mm × 25mm) */
+      .flyer-qr-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1mm;
+      }
+
+      .flyer-qr-box {
+        width: 25mm;
+        height: 25mm;
+        background-color: #FFFFFF;
+        border: 0.4mm dashed var(--color-primary);
+        border-radius: 2mm;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1.8mm;
+      }
+
+      .flyer-qr-box svg {
+        width: 9.5mm;
+        height: 9.5mm;
+        color: var(--color-primary);
+        margin-bottom: 0.8mm;
+      }
+
+      .flyer-qr-label {
+        font-size: 6.8pt;
+        font-weight: 600;
+        color: var(--color-muted);
+        line-height: 1.22;
+      }
+
+      .flyer-qr-img {
+        width: 25mm;
+        height: 25mm;
+        object-fit: contain;
+        background-color: #FFFFFF;
+        border: 0.3mm solid var(--color-border);
+        border-radius: 2mm;
+        padding: 1mm;
+      }
+
+      .flyer-qr-img[hidden],
+      .flyer-qr-box[hidden] {
+        display: none;
+      }
+
+      .flyer-qr-caption {
+        font-size: 6.9pt;
+        color: var(--color-muted);
+        text-align: center;
+      }
+
+      @media (max-width: 640px) {
+        .flyer-stage {
+          overflow-x: auto;
+          justify-content: flex-start;
+        }
+      }
+
+      @media print {
+        html,
+        body.flyer-page {
+          width: 148mm;
+          height: 210mm;
+          margin: 0 !important;
+          padding: 0 !important;
+          background: var(--color-bg) !important;
+          overflow: hidden;
+        }
+
+        .print-toolbar {
+          display: none !important;
+        }
+
+        .flyer-stage {
+          padding: 0 !important;
+          display: block;
+        }
+
+        .flyer-sheet {
+          box-shadow: none !important;
+          margin: 0 !important;
+          page-break-after: avoid;
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body class="flyer-page" data-page="flyer">
+    <div class="print-toolbar" role="region" aria-label="Drucksteuerung">
+      <div class="print-toolbar-inner">
+        <div class="print-toolbar-actions">
+          <a href="index.html" class="btn btn-secondary btn-sm">&larr; Zur Website</a>
+          <button type="button" class="btn btn-primary btn-sm" id="print-flyer-btn">
+            Als A5 drucken / PDF speichern
+          </button>
+        </div>
+        <span class="print-tip">
+          Druck-Tipp: Format <strong>A5</strong> wählen und
+          <strong>Hintergrundgrafiken</strong> aktivieren. Texte passen sich automatisch über
+          <code>js/site-config.js</code> an.
+        </span>
+      </div>
+    </div>
+
+    <main class="flyer-stage">
+      <article class="flyer-sheet" aria-label="Druckbarer A5-Flyer">
+        <div class="flyer-card">
+          <div>
+            <!-- Kopfzeile -->
+            <header class="flyer-top">
+              <div class="flyer-brand">
+                <svg
+                  class="flyer-seal"
+                  viewBox="0 0 64 64"
+                  width="44"
+                  height="44"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="32"
+                    cy="32"
+                    r="29"
+                    fill="#E8C4CE"
+                    stroke="#9E425D"
+                    stroke-width="2.5"
+                  />
+                  <circle
+                    cx="32"
+                    cy="32"
+                    r="23"
+                    fill="none"
+                    stroke="#9E425D"
+                    stroke-width="1.2"
+                    stroke-dasharray="2 2"
+                    opacity="0.6"
+                  />
+                  <g
+                    fill="none"
+                    stroke="#9E425D"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M32 30 C25 22, 16 23, 17 30 C18 35, 26 34, 32 30 Z" />
+                    <path d="M32 30 C39 22, 48 23, 47 30 C46 35, 38 34, 32 30 Z" />
+                    <circle cx="32" cy="30" r="2.6" fill="#9E425D" />
+                    <path d="M30 33 L24 45" />
+                    <path d="M34 33 L40 45" />
+                  </g>
+                </svg>
+                <span class="flyer-wordmark" data-config="wordmark">[VORNAME] babysittet</span>
+              </div>
+              <span class="flyer-place" data-config="locationLabel"
+                >Oschersleben (Bode) &amp; Umgebung</span
+              >
+            </header>
+
+            <!-- Hauptbotschaft -->
+            <section class="flyer-hero">
+              <h1 class="flyer-headline" data-config="heroTitle">
+                Entspannte Nachmittage für Sie – fröhliche Spielzeit für Ihr Kind
+              </h1>
+              <p class="flyer-intro" data-config="heroLead">
+                Hallo, ich bin [VORNAME] (14 Jahre) aus Oschersleben (Bode). Ich unterstütze
+                Familien in der Nachbarschaft mit zuverlässiger, liebevoller Nachmittagsbetreuung –
+                immer transparent begleitet von meinen Eltern.
+              </p>
+            </section>
+
+            <!-- Vertrauens-Leiste -->
+            <section class="flyer-trust-band" aria-label="Vertrauenspunkte">
+              <div class="flyer-trust-item">
+                <strong>Eltern-begleitet</strong>
+                Erstkontakt &amp; Absprachen laufen über meine Erziehungsberechtigten.
+              </div>
+              <div class="flyer-trust-item">
+                <strong>Kostenloses Kennenlernen</strong>
+                Erstes Treffen immer in Ruhe mit beiden Elternpaaren &amp; Kind.
+              </div>
+              <div class="flyer-trust-item">
+                <strong>JArbSchG-konforme Zeiten</strong>
+                Werktags nachmittags (14:30–18:00 Uhr), max. 2 Std./Tag.
+              </div>
+              <div class="flyer-trust-item">
+                <strong>Schriftliche Einwilligung</strong>
+                Eltern-Einverständnis &amp; Notfallabsprachen vor dem ersten Termin.
+              </div>
+            </section>
+
+            <!-- Kernleistungen + Eckdaten -->
+            <section class="flyer-columns">
+              <div>
+                <h2 class="flyer-section-title">Was ich gern übernehme</h2>
+                <ul class="flyer-list">
+                  <li>Spielen, Vorlesen &amp; Bilderbücher entdecken</li>
+                  <li>Malen, Basteln &amp; Brettspiele ohne Bildschirm-Stress</li>
+                  <li>Hausaufgabenbegleitung &amp; kleine Alltagshilfe nach Absprache</li>
+                  <li>Garten oder Spielplatz mit ausdrücklicher Eltern-Zustimmung</li>
+                </ul>
+                <p class="flyer-boundary">
+                  <strong>Klare Grenze:</strong> Keine Säuglingspflege unter 3 Jahren und keine
+                  medizinische Betreuung.
+                </p>
+              </div>
+
+              <aside class="flyer-meta-box" aria-label="Eckdaten">
+                <div>
+                  <span class="flyer-meta-label">Altersgruppe</span>
+                  <span class="flyer-meta-value" data-config="ageGroup"
+                    >Kinder von 3 bis 10 Jahren</span
+                  >
+                </div>
+                <div>
+                  <span class="flyer-meta-label">Einsatzgebiet</span>
+                  <span class="flyer-meta-value" data-config="ort">Oschersleben (Bode)</span>
+                </div>
+                <div>
+                  <span class="flyer-meta-label">Vergütung</span>
+                  <span class="flyer-meta-value" data-config="hourlyRate"
+                    >Nach gemeinsamer Absprache</span
+                  >
+                </div>
+                <div>
+                  <span class="flyer-meta-label">Heimweg</span>
+                  <span class="flyer-meta-value">Sicher zu Fuß oder Abholung durch meine Eltern</span>
+                </div>
+              </aside>
+            </section>
+          </div>
+
+          <!-- Kontakt & QR-Code-Platzhalter -->
+          <footer class="flyer-contact">
+            <div>
+              <span class="flyer-contact-kicker">Unverbindlich kennenlernen</span>
+              <h2 class="flyer-contact-headline">Eltern-Kontakt &amp; weitere Infos</h2>
+              <div class="flyer-contact-lines">
+                <div>
+                  E-Mail (Eltern):
+                  <strong data-config="parentEmail">eltern-kontakt@beispiel.de</strong>
+                </div>
+                <div>
+                  Website: <strong data-config="websiteUrl">[IHRE-WEBSITE-URL.DE]</strong>
+                </div>
+              </div>
+              <p class="flyer-parent-foot">
+                Alle Anfragen werden von einem Elternteil gelesen und beantwortet. Privates
+                Nachbarschafts-Babysitting – keine gewerbliche Kindertagespflege.
+              </p>
+            </div>
+
+            <div class="flyer-qr-wrap">
+              <img
+                id="flyer-qr-img"
+                class="flyer-qr-img"
+                src=""
+                alt="QR-Code zur Babysitting-Website"
+                hidden
+              />
+              <div class="flyer-qr-box" id="flyer-qr-placeholder">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M18 19h3v2" />
+                </svg>
+                <span class="flyer-qr-label">QR-Code<br />Platzhalter</span>
+              </div>
+              <span class="flyer-qr-caption">Infos &amp; Kontaktformular</span>
+            </div>
+          </footer>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
